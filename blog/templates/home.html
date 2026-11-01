@@ -1,20 +1,22 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Blog</title>
-</head>
-<body>
-    <h1>Olá, {{ name }}!</h1>
-    <p>Você tem {{ age }} anos.</p>
+{% extends '_base.html' %}
 
-    <h2>Frutas:</h2>
-    <ul>
-        {% for fruit in fruits %}
-            <li>{{ fruit }}</li>
-        {% endfor %}
-    </ul>
-</body>
+{# Esse trecho será substituído no template base! #}
+{% block content %}
+<section>
 
-</body>
-</html>
+    <h2>Página inicial</h2>
+    <p>Testando o template base com a página incial...</p>
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus sint quas vitae fuga harum, a repellat aut ipsa qui ab perspiciatis cupiditate unde earum? Laudantium sapiente voluptatum assumenda delectus aut?</p>
+
+</section>
+{% endblock %}
+
+{# Esse trecho será substituído no template base! #}
+{% block aside %}
+<aside>
+
+    <h3>Conteúdo complementar</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet reprehenderit.</p>
+
+</aside>
+{% endblock %}
