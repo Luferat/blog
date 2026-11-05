@@ -15,6 +15,6 @@ def home(request):
         {
             'posts': posts,
             'total_posts': posts.count(),
-            'aside_off': True,
+            'show_aside': False,
         }
     )

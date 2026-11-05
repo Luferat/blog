@@ -64,9 +64,11 @@
         <div class="main-article-section bg-light p-3 flex-fill flex-grow-1">
             {% block content %}{% endblock %}
         </div>
+        {% if show_aside %}
         <div class="main-aside p-3 bg-dark-subtle">
             {% block aside %}{% endblock %}
         </div>
+        {% endif %}
     </main>
 
     <footer class="container bg-dark text-light rounded-top">
