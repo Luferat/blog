@@ -67,6 +67,56 @@ class Command(BaseCommand):
                 'summary': 'Uma piada binária para aquecer o coração.',
                 'textbody': 'As que entendem código binário e as que não entendem. E as que não esperavam que essa piada estivesse na base 3!',
             },
+                        {
+                'title': 'O programador que queria dormir cedo',
+                'summary': 'Só mais um pequeno ajuste antes de encerrar o dia.',
+                'textbody': 'Eram 22h quando ele abriu o VS Code para corrigir um detalhe. Quando olhou novamente para o relógio, eram 4h da manhã e ele estava reescrevendo o sistema inteiro em outra linguagem.',
+            },
+            {
+                'title': 'A vingança do ponto e vírgula',
+                'summary': 'Um pequeno caractere, um grande estrago.',
+                'textbody': 'Passei duas horas procurando um erro no código. No final, faltava um ponto e vírgula. O pior? Ele estava me olhando o tempo todo!',
+            },
+            {
+                'title': 'O cliente pediu só uma coisinha',
+                'summary': 'As famosas alterações simples que mudam tudo.',
+                'textbody': 'Era só mudar a cor de um botão. Depois vieram o novo layout, o sistema de login, o painel administrativo e uma integração com inteligência artificial. Tudo para ontem, claro!',
+            },
+            {
+                'title': 'Git: o diário das decisões duvidosas',
+                'summary': 'Uma história de amor, ódio e conflitos.',
+                'textbody': 'Meu commit dizia "pequenos ajustes". O próximo dizia "corrigindo os pequenos ajustes". O seguinte: "desfazendo tudo". E o último: "agora vai, confia!".',
+            },
+            {
+                'title': 'O banco de dados está de mau humor',
+                'summary': 'Quando o SQL resolve responder atravessado.',
+                'textbody': 'Fiz uma consulta SELECT e recebi 15 mil registros. Fiz um UPDATE sem WHERE e recebi uma nova personalidade: a de alguém que faz backup todos os dias!',
+            },
+            {
+                'title': 'A inteligência artificial também erra',
+                'summary': 'Quando até o robô precisa de férias.',
+                'textbody': 'Pedi para a IA criar um código simples, eficiente e sem bugs. Ela respondeu com 300 linhas de código, três dependências desconhecidas e a sugestão de procurar um programador humano.',
+            },
+            {
+                'title': 'O misterioso desaparecimento da internet',
+                'summary': 'O terror de todo desenvolvedor web.',
+                'textbody': 'Tudo funcionava perfeitamente até a internet cair. Foi nesse momento que descobri que meu sistema dependia de 47 bibliotecas externas, 12 APIs e uma fonte do Google Fonts.',
+            },
+            {
+                'title': 'A reunião que poderia ser um comentário',
+                'summary': 'Mais uma aventura no mundo corporativo.',
+                'textbody': 'Foram duas horas de reunião para decidir o nome de uma variável. No final, alguém sugeriu "data" e todos concordaram. O programador já tinha usado esse nome no primeiro minuto.',
+            },
+            {
+                'title': 'CSS: agora vai!',
+                'summary': 'A eterna batalha entre desenvolvedor e navegador.',
+                'textbody': 'Finalmente consegui deixar o site bonito no Chrome. Abri no Firefox e estava tudo torto. Abri no Safari e desapareceu metade da página. Abri no celular e descobri uma nova dimensão do sofrimento.',
+            },
+            {
+                'title': 'O deploy de sexta-feira',
+                'summary': 'Uma decisão que pode mudar seu fim de semana.',
+                'textbody': 'O chefe perguntou se poderíamos publicar uma pequena atualização na sexta-feira à tarde. Respondi que sim. Desde então, meu sábado tem sido dedicado a descobrir por que o servidor decidiu tirar férias.',
+            },
         ]
 
         # Cria as postagens
@@ -74,7 +124,7 @@ class Command(BaseCommand):
 
             randon_image = random.randint(1, 100)
             post = Post.objects.create(
-                user_id=random.choice(users),
+                user=random.choice(users),
                 title=data['title'],
                 created_at=self.random_date(),
                 summary=data['summary'],
