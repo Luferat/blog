@@ -5,8 +5,7 @@ def home(request):
 
     # Obtém todos os `post` usando filtros e ordenamento
     posts = Post.objects.filter(
-        is_active=True,             # Só posts ativos
-        is_deleted=False            # Nunca posts apagados
+        is_active=True
     ).order_by('-created_at')       # Ordenados pela data mais recente
 
     return render(

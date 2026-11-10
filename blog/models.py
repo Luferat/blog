@@ -2,7 +2,15 @@ from django.db import models
 from django.conf import settings
 from django.utils import timezone
 
+# Garante que 'Post' apagados `is_deleted=True` nunca sejam usados.
+class PostManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_deleted=False)
+
+# Modela a entidade 'Post'
 class Post(models.Model):
+  
+    # Chave estrangeira para a entidade 'User' do Django
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -18,6 +26,9 @@ class Post(models.Model):
     views = models.IntegerField('Visualizações', default=0)
     is_active = models.BooleanField('Ativo', default=True)
     is_deleted = models.BooleanField('Excluído', default=False)
+
+    objects = PostManager()         # Por padrão, só posts não apagados
+    all_objects = models.Manager()  # Permite acesso irrestrito, incluindo posts apagados
 
     class Meta:
         verbose_name = 'Post'
