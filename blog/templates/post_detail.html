@@ -1,5 +1,5 @@
 {% extends '_base.html' %}
-
+{% load static %}
 {% block content %}
 <article>
 
@@ -11,7 +11,7 @@
 
     <div class="alert alert-secondary p-2 text-end">
         <small><em>
-                Por {{ post.user.get_full_name|default:post.user.username }}
+                Por {{ post.user.name|default:post.user.username }}
                 em {{ post.created_at|date:"d/m/Y \à\s H:i" }}.
         </em></small>
     </div>
@@ -23,10 +23,14 @@
 
 {% block aside %}
 
+{# Imagem padrão caso o usuário não tenha imagem. #}
+{% static 'img/anonimous.jpg' as default_image %}
+
 <aside>
 
-    <h5>{{ post.user.get_full_name|default:post.user.username }}</h5>
-    <p><small>Membro desde {{ post.user.date_joined|date:"d/m/Y" }}</small></p>
+    <h5>{{ post.user.name|default:post.user.username }}</h5>
+    <img src="{{ post.user.image|default:default_image }}" alt="{{ post.user.name }}" class="img-fluid rounded mx-auto d-block mt-2">
+    <small class="d-block text-center mt-2">Membro desde {{ post.user.date_joined|date:"d/m/Y" }}</small>
 
 </aside>
 
