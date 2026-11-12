@@ -1,8 +1,12 @@
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
 
+class UserManager(BaseUserManager):
+    # Garante que 'User' apagado `is_deleted=True` nunca seja usado
+    def get_queryset(self):
+        return super().get_queryset().filter(is_deleted=False)
 
 class User(AbstractUser):
     # Usuário personalizado
@@ -23,6 +27,12 @@ class User(AbstractUser):
     # Dados adicionais
     metadata = models.TextField('Informações', null=True, blank=True)
 
+    # Soft delete
+    is_deleted = models.BooleanField('Excluído', default=False)
+
+    objects = UserManager()             # Por padrão, só 'User' não apagado
+    all_objects = models.Manager()      # Permite acesso irrestrito, incluindo 'User' apagado
+
     class Meta:
         verbose_name = 'Usuário'
         verbose_name_plural = 'Usuários'
@@ -32,9 +42,14 @@ class User(AbstractUser):
 
 
 class PostManager(models.Manager):
-    # Garante que 'Post' apagados `is_deleted=True` nunca sejam usados.
+    # Garante que 'Post' apagado `is_deleted=True` nunca seja usado
+    # Garante que 'Post' "não apagado", mas, de 'User' "apagado" nunca seja usado
     def get_queryset(self):
-        return super().get_queryset().filter(is_deleted=False)
+        return super().get_queryset().filter(
+            is_deleted=False,
+            # Dois underlines (__) são para acessar campos de entidades relacionadas.
+            user__is_deleted=False
+        )
 
 
 class Post(models.Model):
