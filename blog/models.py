@@ -1,15 +1,45 @@
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
+from django.contrib.auth.models import AbstractUser
 
-# Garante que 'Post' apagados `is_deleted=True` nunca sejam usados.
+
+class User(AbstractUser):
+    # Usuário personalizado
+
+    # Remove os campos de 'name' originais
+    first_name = None
+    last_name = None
+
+    # Substituímos pelo campo 'name'
+    name = models.CharField('Nome', max_length=100)
+
+    # Data de nascimento
+    birth_date = models.DateField('Data de nascimento', null=True, blank=True)
+
+    # Thumbnail
+    image = models.ImageField('Foto de perfil', upload_to='profiles/', null=True, blank=True)
+
+    # Dados adicionais
+    metadata = models.TextField('Informações', null=True, blank=True)
+
+    class Meta:
+        verbose_name = 'Usuário'
+        verbose_name_plural = 'Usuários'
+
+    def __str__(self):
+        return self.name
+
+
 class PostManager(models.Manager):
+    # Garante que 'Post' apagados `is_deleted=True` nunca sejam usados.
     def get_queryset(self):
         return super().get_queryset().filter(is_deleted=False)
 
-# Modela a entidade 'Post'
+
 class Post(models.Model):
-  
+    # Modela a entidade 'Post'
+
     # Chave estrangeira para a entidade 'User' do Django
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
