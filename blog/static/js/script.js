@@ -4,6 +4,7 @@ document.querySelectorAll('.alert').forEach(alert => {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
+    const showLoginModal = document.body.dataset.showLogin === 'true';
     if (showLoginModal) {
         const modalElement = document.getElementById('loginModal');
         if (modalElement) {

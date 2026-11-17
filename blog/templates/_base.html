@@ -12,7 +12,7 @@
     <title>Blog</title>
 </head>
 
-<body data-bs-theme="light" class="px-2 min-vh-100 d-flex flex-column">
+<body data-show-login="{% if request.GET.next %}true{% else %}false{% endif %}" class="px-2 min-vh-100 d-flex flex-column">
 
     <nav class="container navbar navbar-expand-md navbar-dark text-bg-dark fixed-top mx-auto rounded-bottom">
         <div class="container-fluid">
@@ -28,9 +28,7 @@
                             <li><a class="dropdown-item" href="#about_site">Sobre o site</a></li>
                             <li><a class="dropdown-item" href="#about_author">Sobre o autor</a></li>
                             <li><a class="dropdown-item" href="#policies">Políticas de privacidade</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
+                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{% url 'contacts' %}">Faça contato</a></li>
                         </ul>
                     </li>
@@ -163,8 +161,7 @@
             </div>
         </div>
     </div>
-
-    <script>const showLoginModal = {% if request.GET.next %}true{% else %}false{% endif %};</script>
+    
     <script src="{% static 'js/script.js' %}"></script>
 
 </body>
