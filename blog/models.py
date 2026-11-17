@@ -3,10 +3,12 @@ from django.conf import settings
 from django.utils import timezone
 from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
 
+
 class UserManager(BaseUserManager):
     # Garante que 'User' apagado `is_deleted=True` nunca seja usado
     def get_queryset(self):
         return super().get_queryset().filter(is_deleted=False)
+
 
 class User(AbstractUser):
     # Usuário personalizado
@@ -42,18 +44,17 @@ class User(AbstractUser):
 
 
 class PostManager(models.Manager):
-    # Garante que 'Post' apagado `is_deleted=True` nunca seja usado
-    # Garante que 'Post' "não apagado", mas, de 'User' "apagado" nunca seja usado
+    # Garante que posts apagados, agendados ou de usuários
+    # apagados nunca sejam utilizados nas consultas padrão.
     def get_queryset(self):
         return super().get_queryset().filter(
             is_deleted=False,
-            # Dois underlines (__) são para acessar campos de entidades relacionadas.
-            user__is_deleted=False
+            user__is_deleted=False,
+            created_at__lte=timezone.now()
         )
 
 
 class Post(models.Model):
-    # Modela a entidade 'Post'
 
     # Chave estrangeira para a entidade 'User' do Django
     user = models.ForeignKey(
@@ -63,6 +64,7 @@ class Post(models.Model):
         verbose_name='Autor'
     )
 
+    # Modela a entidade 'Post'
     title = models.CharField('Título', max_length=127)
     summary = models.CharField('Resumo', max_length=255)
     created_at = models.DateTimeField('Criado em', default=timezone.now)
