@@ -16,8 +16,26 @@ body>footer { margin-top: .7rem; }
 .login-out img { width: 2rem; height: 2rem; }
 .login-out a { color: rgb(177, 177, 177); }
 .login-out a:hover { color: var(--bs-white); }
+.profile-auto-width { width: 100%; margin: auto; }
+@media screen and (min-width: 576px) {
+    /* sm */
+    .auto-width { width: 90%; }
+}
 @media screen and (min-width: 768px) {
+    /* md */
     .main-aside { min-width: 250px; max-width: 250px; border-radius: 0 .4rem .4rem 0; }
     .main-article-section { border-radius: .4rem 0 0 .4rem; }
     .login-out { border: none; }
+    .profile-auto-width { width: 100%; }
+}
+@media screen and (min-width: 992px) {
+    /* lg */
+    .profile-auto-width { width: 75%; }
+}
+@media screen and (min-width: 1200px) {
+    /* xg */
+    .profile-auto-width { width: 50%; }
+}
+@media screen and (min-width: 1400px) {
+    /* xxg */
 }
