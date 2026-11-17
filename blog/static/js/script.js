@@ -2,3 +2,13 @@
 document.querySelectorAll('.alert').forEach(alert => {
     setTimeout(() => { bootstrap.Alert.getOrCreateInstance(alert).close(); }, 10000);
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    if (showLoginModal) {
+        const modalElement = document.getElementById('loginModal');
+        if (modalElement) {
+            const loginModal = new bootstrap.Modal(modalElement);
+            loginModal.show();
+        }
+    }
+});

@@ -129,3 +129,5 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'blog.User'
+
+LOGIN_URL = 'home'
