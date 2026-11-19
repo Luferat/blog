@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
+{% static 'img/anonimous.jpg' as default_image %}
 <html lang="pt-BR">
 
 <head>
@@ -38,11 +39,7 @@
                     {% if request.user.is_authenticated %}
 
                     <a href="{% url 'profile' %}" class="d-flex align-items-center">
-                        {% if request.user.image %}
-                        <img src="{{ request.user.image }}" alt="{{ request.user.name }}" class="rounded-circle d-block me-2" referrerpolicy="no-referrer">
-                        {% else %}
-                        <img src="{% static 'img/anonimous.jpg' %}" alt="{{ request.user.name }}" class="rounded-circle d-block me-2">
-                        {% endif %}
+                        <img src="{{ user.image_url }}" alt="{{ user.name|default:user.username }}" class="rounded-circle d-block me-2" referrerpolicy="no-referrer">
                         <span>Perfil</span>
                     </a>
 
