@@ -13,12 +13,9 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),                    # Login do usuário
     path('profile/', views.profile, name='profile'),                   # Perfil do usuário logado
     path('profile/edit/', views.edit_profile, name='edit_profile'),    # Editar perfil do usuário logado
-    path(                                                              # Editar a senha do usuário logado
+    path(
         'profile/password/',
-        PasswordChangeView.as_view(
-            template_name='password_change.html',
-            success_url=reverse_lazy('profile')
-        ),
+        views.PasswordChangeView.as_view(),
         name='password_change'
     ),
 ]

@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'django.contrib.sites',
 ]
 
 MIDDLEWARE = [
@@ -136,3 +137,5 @@ MAILERS = {
 AUTH_USER_MODEL = 'blog.User'
 
 LOGIN_URL = 'home'
+
+SITE_ID = 1
