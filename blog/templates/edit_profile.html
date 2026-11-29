@@ -8,7 +8,7 @@
 <p>Altere apenas o que precisar para editar seu perfil.</p>
 
 <div class="container-form">
-    
+
     <form method="POST" enctype="multipart/form-data">
 
         {% csrf_token %}
@@ -20,11 +20,11 @@
             <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
 
             {% if field.name == 'image' %}
-                {% if field.value %}
-                    <div class="mb-2 text-center profile-edit-image">
-                        <img src="{{ field.value.url|default:default_image }}" alt="Foto atual" class="img-thumbnail">
-                    </div>
-                {% endif %}
+            {% if field.value %}
+            <div class="mb-2 text-center profile-edit-image">
+                <img src="{{ field.value.url|default:default_image }}" alt="Foto atual" class="img-thumbnail">
+            </div>
+            {% endif %}
             {% endif %}
 
             {{ field }}
