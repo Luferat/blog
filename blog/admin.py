@@ -1,8 +1,9 @@
+# blog/admin.py
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
-from .models import User, Post, Contact
+from .models import User, Post, Contact, Comment
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -44,8 +45,8 @@ class UserAdmin(BaseUserAdmin):
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
 
-    list_display = ('title', 'user', 'created_at', 'is_active', 'is_deleted',)
-    list_filter = ('is_active', 'is_deleted', 'created_at',)
+    list_display = ('title', 'user', 'created_at', 'is_active', 'allow_comments', 'is_deleted',)
+    list_filter = ('is_active', 'allow_comments', 'is_deleted', 'created_at',)
     search_fields = ('title', 'summary', 'textbody', 'user__name',)
     ordering = ('-created_at',)
 
@@ -66,3 +67,41 @@ class ContactAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         # return Contact.all_objects.all()    # Apagados aparecem no Admin
         return Contact.objects.all()          # Apagados NÃO aparecem no Admin
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+
+    list_display = ('short_text', 'user', 'post', 'created_at', 'is_active', 'is_deleted',)
+    list_filter = ('is_active', 'is_deleted', 'created_at',)
+    search_fields = ('text', 'user__name', 'user__username', 'post__title',)
+    ordering = ('-created_at',)
+    readonly_fields = ('created_at',)
+    list_editable = ('is_active',)
+    date_hierarchy = 'created_at'
+    autocomplete_fields = ('user', 'post',)
+    actions = ['hide', 'show']
+
+    def get_queryset(self, request):
+        # return Comment.all_objects.all()    # Apagados aparecem no Admin
+        return Comment.objects.all()          # Apagados NÃO aparecem no Admin
+
+    @admin.display(description='comentário')
+    def short_text(self, obj):
+        return obj.text[:60]
+
+    @admin.action(description='Ocultar selecionados')
+    def hide(self, request, queryset):
+        queryset.update(is_active=False)
+
+    @admin.action(description='Exibir selecionados')
+    def show(self, request, queryset):
+        queryset.update(is_active=True)
+
+    # Soft delete nos botões "Excluir" do Admin (opcional, ver nota abaixo)
+    def delete_model(self, request, obj):
+        obj.is_deleted = True
+        obj.save(update_fields=['is_deleted'])
+
+    def delete_queryset(self, request, queryset):
+        queryset.update(is_deleted=True)
