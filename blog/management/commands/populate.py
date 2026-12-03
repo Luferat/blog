@@ -1,3 +1,5 @@
+# blog/management/commands/populate.py
+
 import random
 
 from django.core.management.base import BaseCommand
@@ -16,9 +18,7 @@ class Command(BaseCommand):
         # Verifica se já existem postagens
         if Post.objects.exists():
             self.stdout.write(
-                self.style.WARNING(
-                    'Já existem postagens cadastradas. Nada foi criado!'
-                )
+                self.style.WARNING('Já existem postagens cadastradas. Nada foi criado!')
             )
             return
 
@@ -29,9 +29,7 @@ class Command(BaseCommand):
         # Verifica se existem usuários
         if not users:
             self.stdout.write(
-                self.style.ERROR(
-                    'Nenhum usuário cadastrado!'
-                )
+                self.style.ERROR('Nenhum usuário cadastrado!')
             )
             return
 
@@ -67,7 +65,7 @@ class Command(BaseCommand):
                 'summary': 'Uma piada binária para aquecer o coração.',
                 'textbody': 'As que entendem código binário e as que não entendem. E as que não esperavam que essa piada estivesse na base 3!',
             },
-                        {
+            {
                 'title': 'O programador que queria dormir cedo',
                 'summary': 'Só mais um pequeno ajuste antes de encerrar o dia.',
                 'textbody': 'Eram 22h quando ele abriu o VS Code para corrigir um detalhe. Quando olhou novamente para o relógio, eram 4h da manhã e ele estava reescrevendo o sistema inteiro em outra linguagem.',
@@ -135,15 +133,11 @@ class Command(BaseCommand):
             )
 
             self.stdout.write(
-                self.style.SUCCESS(
-                    f'Post criado: {post.title} (ID: {post.id})'
-                )
+                self.style.SUCCESS(f'Post criado: {post.title} (ID: {post.id})')
             )
 
         self.stdout.write(
-            self.style.SUCCESS(
-                'População concluída com sucesso!'
-            )
+            self.style.SUCCESS('População concluída com sucesso!')
         )
 
     @staticmethod
