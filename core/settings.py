@@ -9,18 +9,13 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-alrjmpq$5bqsz$!zp^k#9w%dr9&973+e5g1kwdxun5p7^ipi9d'
+SECRET_KEY = os.getenv('SECRET_KEY', '')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
 
 # Application definition
 
@@ -81,18 +76,10 @@ DATABASES = {
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator', },
 ]
 
 
@@ -151,8 +138,17 @@ DEFAULT_FROM_EMAIL = f"Blog <{os.getenv('EMAIL_HOST_USER')}>"
 # Destinatário das mensagens do formulário de contato (configuração do próprio projeto)
 CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', os.getenv('EMAIL_HOST_USER'))
 
+# Model do usuário que sobreescreve o do Django
 AUTH_USER_MODEL = 'blog.User'
 
+# Página responsável pelo login
 LOGIN_URL = 'home'
 
+# ID do site na tabela `django_site`
 SITE_ID = 1
+
+# Proprietário, listado na mensagem de copyright no rodapé
+OWNERNAME = 'Joca da Silva'
+
+# Intervalo mínimo entre duas contagens de visualização do mesmo post em minutos
+VIEW_INTERVAL = 30
