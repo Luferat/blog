@@ -1,3 +1,5 @@
+# blog\views\search.py
+
 from django.db.models import Q
 from django.shortcuts import render
 from ..models import Post
@@ -19,7 +21,7 @@ def search(request):
             .order_by('-created_at')
         )
 
-    return render(request, 'blog/search.html', {
+    return render(request, 'search.html', {
         'q': q,
         'posts': posts,
         'page_title': 'Resultados da Pesquisa',

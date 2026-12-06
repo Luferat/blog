@@ -1,3 +1,5 @@
+/* blog\static\css\style.css */
+
 body { background-color: rgb(23, 91, 94); }
 a { color: steelblue; text-decoration: none; }
 a:hover { color: orangered; }
@@ -19,6 +21,7 @@ body>footer { margin-top: .7rem; }
 .profile-auto-width { width: 100%; margin: auto; }
 .container-form, .container-search { margin: auto; }
 .profile-edit-image img { max-width: 200px; max-height: 200px; object-fit: cover; }
+.search-img-aside { height: 40px; }
 @media screen and (min-width: 576px) {
     /* sm */
     .auto-width { width: 90%; }

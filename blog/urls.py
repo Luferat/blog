@@ -17,5 +17,8 @@ urlpatterns = [
         views.PasswordChangeView.as_view(),
         name='password_change'
     ),
+    path('about_site/', views.about_site, name='about_site'),          # Sobre o site
+    path('about_owner/', views.about_owner, name='about_owner'),       # Sobre o autor
+    path('privacy/', views.privacy, name='privacy'),                   # Políticas de privacidade
     path('search/', views.search, name='search'),                      # Página de pesquisa
 ]
