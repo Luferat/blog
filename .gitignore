@@ -177,3 +177,11 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+
+venv/
+__pycache__/
+.env
+db.sqlite3
+media/
+staticfiles/

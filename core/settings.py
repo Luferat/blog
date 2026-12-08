@@ -12,10 +12,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY', '')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Em produção o padrão é False; no seu PC, coloque DEBUG=1 no .env
+DEBUG = os.getenv('DEBUG', '0') == '1'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 # Application definition
 
@@ -99,6 +99,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Localização dos arquivos enviados pelos usuários (uploads)
 
@@ -152,3 +153,8 @@ OWNERNAME = 'Joca da Silva'
 
 # Intervalo mínimo entre duas contagens de visualização do mesmo post em minutos
 VIEW_INTERVAL = 30
+
+# Cookies só por HTTPS em produção
+if not DEBUG:
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
